@@ -209,7 +209,7 @@ module Redirectr
     def request_url_with_fragment(anchor)
       return request.original_url if anchor.nil?
 
-      URI.parse(request.original_url).tap { |url| url.fragment = anchor }.to_s
+      URI.parse(request.original_url).tap { |url| url.fragment = anchor.to_param }.to_s
     end
 
     def link_target_or_default(default)

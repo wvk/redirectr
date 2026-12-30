@@ -25,6 +25,7 @@ class SimpleController < ApplicationController
           when 'reserved' then current_url(params: { anchor: 'x' }, anchor: 'foo')
           when 'drop'     then current_url(page: nil)
           when 'record'   then current_url(anchor: Item.new(id: params[:id]))
+          when 'symbol'   then current_url(anchor: :top)
           end
     render plain: url, layout: false
   end
